@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Travel Weather Planner</title>
+
+    <!--
+      Beginner note:
+      - HTML = structure (what appears on the page)
+      - CSS  = design (colors, layout, animations)
+      - JS   = logic (fetch weather, update the UI)
+    -->
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="bg">
+      <div class="app">
+        <header class="topbar">
+          <div class="brand">
+            <div class="logo" aria-hidden="true">ST</div>
+            <div class="brand-text">
+              <div class="brand-title">Smart Travel Weather Planner</div>
+              <div class="brand-subtitle">
+                Plan your outfit, safety, and packing — by city & date.
+              </div>
+            </div>
+          </div>
+          <a class="chip-link" href="#checklist">Packing checklist</a>
+        </header>
+
+        <main class="content">
+          <section class="hero card">
+            <div class="hero-left">
+              <h1 class="h1">Search travel weather</h1>
+              <p class="muted">
+                Enter a city and your travel date. We’ll show a clean weather card, outfit tips, and
+                travel safety alerts.
+              </p>
+
+              <form id="searchForm" class="search" autocomplete="on">
+                <div class="field">
+                  <label for="cityInput">City</label>
+                  <input
+                    id="cityInput"
+                    name="city"
+                    type="text"
+                    placeholder="e.g., Hyderabad, Goa, Varanasi"
+                    required
+                    spellcheck="false"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="dateInput">Travel date</label>
+                  <input id="dateInput" name="date" type="date" required />
+                </div>
+
+                <button class="btn primary" id="searchBtn" type="submit">
+                  <span class="btn-icon" aria-hidden="true">🔎</span>
+                  Search
+                </button>
+              </form>
+
+              <div class="helper-row">
+                <button class="btn ghost" id="useTodayBtn" type="button">Use today</button>
+                <button class="btn ghost" id="demoBtn" type="button">Try demo data</button>
+                <span class="helper muted" id="statusText" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="hero-right">
+              <div class="hero-illustration" aria-hidden="true">
+                <div class="glass">
+                  <div class="glass-row">
+                    <div class="pill"></div>
+                    <div class="pill short"></div>
+                  </div>
+                  <div class="glass-row">
+                    <div class="pill long"></div>
+                    <div class="pill"></div>
+                  </div>
+                  <div class="glass-row">
+                    <div class="pill"></div>
+                    <div class="pill long"></div>
+                  </div>
+                </div>
+                <div class="hero-badge">Live weather + tips</div>
+              </div>
+            </div>
+          </section>
+
+          <section id="results" class="grid">
+            <article class="card result hidden" id="weatherCard">
+              <div class="card-head">
+                <div>
+                  <div class="kicker" id="placeText">—</div>
+                  <div class="title" id="dateText">—</div>
+                </div>
+                <div class="wx-icon" id="wxIcon" aria-hidden="true">⛅</div>
+              </div>
+
+              <div class="wx-main">
+                <div class="wx-temp" id="tempText">—°C</div>
+                <div class="wx-desc" id="conditionText">—</div>
+              </div>
+
+              <div class="stats">
+                <div class="stat">
+                  <div class="stat-label">Humidity</div>
+                  <div class="stat-value" id="humidityText">—%</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">Wind</div>
+                  <div class="stat-value" id="windText">— km/h</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">Feels like</div>
+                  <div class="stat-value" id="feelsText">—°C</div>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="tips">
+                <div class="tip">
+                  <div class="tip-title">Outfit suggestion</div>
+                  <div class="tip-body" id="outfitText">—</div>
+                </div>
+                <div class="tip">
+                  <div class="tip-title">Safety insights</div>
+                  <ul class="alerts" id="alertsList"></ul>
+                </div>
+              </div>
+
+              <div class="image-strip">
+                <!-- No API key needed: Unsplash source endpoint returns an image based on the query -->
+                <img id="photo1" alt="Destination photo" loading="lazy" />
+                <img id="photo2" alt="Weather mood photo" loading="lazy" />
+              </div>
+            </article>
+
+            <article class="card result hidden" id="packingCard">
+              <div class="card-head">
+                <div>
+                  <div class="kicker">Travel packing</div>
+                  <div class="title">Smart checklist</div>
+                </div>
+                <div class="wx-icon" aria-hidden="true">🎒</div>
+              </div>
+
+              <p class="muted">
+                Quick, reusable packing list. It’s saved in your browser so you don’t lose it.
+              </p>
+
+              <div class="checklist" id="checklist">
+                <div class="checklist-actions">
+                  <button class="btn ghost" id="resetChecklistBtn" type="button">Reset</button>
+                  <button class="btn ghost" id="selectRecommendedBtn" type="button">
+                    Select recommended (from weather)
+                  </button>
+                </div>
+
+                <div class="checklist-grid" id="checklistGrid"></div>
+
+                <div class="add-item">
+                  <input
+                    id="newItemInput"
+                    type="text"
+                    placeholder="Add your own item (e.g., medicines, power bank)"
+                  />
+                  <button class="btn primary" id="addItemBtn" type="button">Add</button>
+                </div>
+              </div>
+            </article>
+          </section>
+        </main>
+
+        <footer class="footer">
+          <div class="muted">
+            Uses a free no-key weather source when available; falls back to sample data if offline.
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
